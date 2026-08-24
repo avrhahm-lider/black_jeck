@@ -7,7 +7,7 @@ async function createRound(round) {
     round.createdAt = new Date().toLocaleString()
    const res = await db.collection(colName).insertOne(round)
    round.dealerCards = round.dealerCards[0]
-   return {roundId: res.insertedId,playerCards: round.playerCards, dealerCards: round.dealerCards}
+   return {roundId: res.insertedId,playerCards: round.playerCards, dealerUpCard: round.dealerCards}
 }
 
 async function getroundById(id){

@@ -9,8 +9,10 @@ async function createPlayer(chips) {
 }
 
 async function getPleyerChips(id){
-    const users = await db.collection(colName)
-    return users.findOne({_id: new ObjectId(id)},{projection: {_id:0, chips:1}}).chips
+    const users = await db.collection(colName)    
+    const chipss = await users.findOne({_id: new ObjectId(id)},{projection: {_id:0, chips:1}})
+    return chipss.chips
+    
 }
 
 async function updatPlayerChips(id, bet) {

@@ -8,7 +8,8 @@ async function game(req, res) {
         const respons = await playerDAL.createPlayer(1000)
         res.status(201).json({playerId: respons.id, chips: respons.chips})
     } catch (err) {
-        res.send(err)
+        console.log(err);
+        res.status(err.status || 500).send(err)
     }
 }
 
@@ -22,7 +23,8 @@ async function creatround(req, res) {
         
         res.status(201).json(respons)
     } catch (err) {
-        res.send(err)
+        console.log(err);
+        res.status(err.status || 500).json(err)
     }
 }
 
@@ -37,7 +39,7 @@ async function hit(req, res) {
     } catch (err) {
         console.log(err);
         
-        res.send(err)
+        res.status(err.status || 500).send(err)
     }
 }
 
@@ -45,11 +47,13 @@ async function stand(req, res) {
     try {
         const id = await req.header('x-player-id')
         const response = await services.stand(id)
+        console.log(response);
+        
         res.status(200).json(response)
     } catch (err) {
         console.log(err);
         
-        res.send(err)
+        res.status(err.status || 500).send(err)
     }
 }
 
@@ -57,11 +61,18 @@ async function myRound(req, res) {
     try {
         const id = await req.header('x-player-id')
         const response = await roundDAL.isInProgress(id)
-        if (response)return res.status(200).json(response)
+        
+        if (response){
+            response.dealerUpCard = response.dealerCards[0]
+            return res.status(200).json(response)}
         res.status(200).json({round: null})   
     } catch (err) {
-        res.send(err)
+        console.log(err);
+        
+        res.status(err.status || 500).json(err)
     }
 }
+
+
 
 export default {game, creatround, hit, stand, myRound}
