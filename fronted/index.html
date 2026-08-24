@@ -5,9 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Black-Jeck</title>
     <link rel="stylesheet" href="style.css">
-    <script src="index.js" defer></script>
+    <script src="index.js" type="module"></script>
 </head>
 <body>
-    
+    <main>
+        <section id="top-section">
+        </section>
+        <section id="mid-section">
+            <h3 class="total-box">You: <span id="you">0</span></h3>
+            <div id="bet-box">
+                <h1>bet</h1>
+                <input id="input" type="text">
+                <button  onclick="senBet()"></button>
+            </div>
+            <div button-box>
+                <button id="hit">hit</button>
+                <button id="stand">stand</button>
+            </div>
+            <h3 class="total-box">Dealer: <span id="dealer">0</span></h3>
+        </section>
+        <section id="bottom-section"></section>
+    </main>
 </body>
 </html>

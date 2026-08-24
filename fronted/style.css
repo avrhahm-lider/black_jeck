@@ -1,0 +1,118 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+button{
+    width: 60px;
+    height: 25px;
+}
+html, body{
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+main{
+    height: 100%;
+    display: grid;
+    grid-template-rows: 5fr 2fr 5fr;
+    grid-template-areas: 'topest' 'midest' 'botest';
+}
+
+#top-section{
+    background-color: rgb(18, 109, 8);
+    grid-area: topest;
+}
+
+#mid-section{
+    background-color: rgb(238, 13, 13);
+    grid-area: midest;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+#bet-box{
+    height: 90%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#button-box{
+        display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#bottom-section{
+        background-color: rgb(18, 109, 8);;
+    grid-area: botest ;
+}
+.total-box{
+    margin: 10px;
+}
+#top-section, #bottom-section{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px;
+}
+
+.img-card{
+    height: 95%;
+    width: auto;
+}
+
+.hidden{
+    display: none !important;
+}
+
+#status-message{
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    text-align: center;
+    padding: 4px;
+    background: rgba(255, 255, 255, 0.9);
+    z-index: 900;
+}
+
+#result-overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+#result-card{
+    background: #fff;
+    padding: 20px 28px;
+    border-radius: 8px;
+    text-align: center;
+    max-width: 260px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+#result-message{
+    margin-bottom: 14px;
+}
+
+#new-game-button{
+    width: auto;
+    padding: 6px 14px;
+}
+
+
